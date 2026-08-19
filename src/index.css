@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/*
+ * A single dark palette rather than a light/dark pair. This is a query console
+ * that sits next to a terminal and Kibana; committing to one theme keeps every
+ * component's colours to a single definition instead of two that drift.
+ */
+@theme {
+  --color-ink-950: #0b0f14;
+  --color-ink-900: #111721;
+  --color-ink-850: #161d29;
+  --color-ink-800: #1c2532;
+  --color-ink-700: #2a3646;
+  --color-ink-600: #3b4a5e;
+  --color-ink-400: #7d8ea4;
+  --color-ink-300: #a3b2c6;
+  --color-ink-100: #e2e9f2;
+
+  --color-accent: #4da3ff;
+  --color-accent-dim: #1e4b7a;
+  --color-good: #4ade80;
+  --color-warn: #fbbf24;
+  --color-bad: #f87171;
+
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbars, so panes that scroll don't look like a light-theme escapee. */
+* {
+  scrollbar-color: var(--color-ink-700) transparent;
+  scrollbar-width: thin;
+}
+
+/* CodeMirror sets its own background; this makes it sit flush in the panel. */
+.cm-editor {
+  height: 100%;
+  background: transparent !important;
+}
+.cm-editor.cm-focused {
+  outline: none !important;
+}
+.cm-gutters {
+  background: transparent !important;
+  border-right: 1px solid var(--color-ink-800) !important;
+}
